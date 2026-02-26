@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroTech Smart Farming</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f4fff4;color:#222;transition:0.3s}
+.dark{background:#121212;color:#eee}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#0f5132;
+padding:15px 30px;
+color:white;
+flex-wrap:wrap;
+}
+nav ul{display:flex;list-style:none;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:white;font-weight:bold}
+nav a:hover{color:#90ee90}
+.toggle-btn{cursor:pointer;background:#198754;padding:6px 12px;border-radius:5px}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") center/cover;
+color:white;
+}
+.hero h1{font-size:40px}
+
+/* SECTION */
+.section{padding:50px 20px;text-align:center}
+.card-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+.card{
+background:white;
+width:260px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+.dark .card{background:#1e1e1e}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;border-radius:10px}
+button{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+background:#198754;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+button:hover{background:#145c32}
+
+/* WEATHER */
+.weather-box{
+display:inline-block;
+padding:20px;
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.dark .weather-box{background:#1e1e1e}
+
+/* CART */
+#cart{margin-top:20px;font-weight:bold}
+
+/* CHART */
+.chart{
+max-width:500px;
+margin:30px auto;
+}
+.bar{
+height:25px;
+background:#198754;
+margin:10px 0;
+color:white;
+text-align:left;
+padding-left:10px;
+line-height:25px;
+border-radius:5px;
+}
+
+/* LOGIN SECTION */
+.login-box{
+max-width:350px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.dark .login-box{background:#1e1e1e}
+.login-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+.login-box button{
+width:100%;
+}
+
+/* FOOTER */
+footer{
+background:#0f5132;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav ul{flex-direction:column;margin-top:10px}
+.hero h1{font-size:28px}
+.card{width:90%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div>🌾 AgroTech</div>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#weather">Weather</a></li>
+<li><a href="#market">Market</a></li>
+<li><a href="#chart">Prices</a></li>
+<li><a href="#login">Login</a></li>
+</ul>
+<div class="toggle-btn" onclick="toggleDark()">🌙 Dark</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Smart Farming with Technology</h1>
+<p>Modern Agriculture Platform</p>
+</section>
+
+<!-- WEATHER -->
+<section id="weather" class="section">
+<h2>🌦 Live Weather</h2>
+<div class="weather-box">
+<p id="weatherData">Loading weather...</p>
+</div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="market" class="section">
+<h2>🛒 Marketplace</h2>
+<div class="card-container">
+<div class="card">
+<h3>Hybrid Seeds</h3>
+<p>₹1200</p>
+<button onclick="addToCart(1200)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Organic Fertilizer</h3>
+<p>₹500</p>
+<button onclick="addToCart(500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Tractor Rental</h3>
+<p>₹1500</p>
+<button onclick="addToCart(1500)">Add to Cart</button>
+</div>
+</div>
+
+<p id="cart">Cart Total: ₹0</p>
+</section>
+
+<!-- CROP PRICE CHART -->
+<section id="chart" class="section">
+<h2>📊 Crop Price Chart</h2>
+<div class="chart">
+<div class="bar" style="width:70%">Rice ₹2200/q</div>
+<div class="bar" style="width:60%">Wheat ₹2000/q</div>
+<div class="bar" style="width:50%">Maize ₹1800/q</div>
+<div class="bar" style="width:80%">Cotton ₹2500/q</div>
+</div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section id="login" class="section">
+<h2>🔐 Farmer Login</h2>
+<div class="login-box">
+<input type="text" placeholder="Farmer ID">
+<input type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+</section>
+
+<footer>
+© 2026 AgroTech Smart Agriculture
+</footer>
+
+<script>
+/* DARK MODE */
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+/* CART SYSTEM */
+let total=0;
+function addToCart(price){
+total+=price;
+document.getElementById("cart").innerText="Cart Total: ₹"+total;
+}
+
+/* SIMPLE LOGIN */
+function login(){
+document.getElementById("loginMsg").innerText="Login Successful (Demo)";
+}
+
+/* WEATHER API (Insert your OpenWeather API Key) */
+async function getWeather(){
+let city="Delhi";
+let apiKey="YOUR_API_KEY";
+try{
+let res=await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`);
+let data=await res.json();
+document.getElementById("weatherData").innerText=
+`City: ${data.name} | Temp: ${data.main.temp}°C | ${data.weather[0].description}`;
+}catch{
+document.getElementById("weatherData").innerText="Weather API not connected.";
+}
+}
+getWeather();
+</script>
+
+</body>
+</html>
